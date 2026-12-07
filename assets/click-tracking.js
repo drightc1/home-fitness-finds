@@ -3,9 +3,8 @@
   'use strict';
   if (window.ffhqAnalyticsLoaded) return;
   window.ffhqAnalyticsLoaded = true;
-  // GA4 intentionally disabled until a dedicated Fitness Finds HQ web stream ID is verified.
-  // Set id to that stream's G-XXXXXXXXXX ID only; never reuse a different business's stream.
-  var id = '', key = 'ffhq-analytics-consent', enabled = false;
+  // Verified Fitness Finds HQ web stream for https://fitnessfindshq.com.
+  var id = 'G-XPS7L21C89', key = 'ffhq-analytics-consent', enabled = false;
   function choice() { try { return localStorage.getItem(key); } catch (_) { return null; } }
   function save(value) { try { localStorage.setItem(key, value); } catch (_) {} }
   function start() {
