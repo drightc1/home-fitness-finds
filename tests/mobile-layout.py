@@ -11,7 +11,7 @@ with sync_playwright() as p:
  page=browser.new_page()
  for width in [320,390,1440]:
   page.set_viewport_size({'width':width,'height':900})
-  for name in ['index.html','guides/home-gym-gift-guide.html','guides/home-gym-on-a-budget.html','how-we-pick.html']:
+  for name in ['index.html','guides/home-gym-gift-guide.html','guides/home-gym-on-a-budget.html','how-we-pick.html','guides/walking-pads-small-apartments.html']:
    page.goto('http://127.0.0.1:8765/'+name,wait_until='networkidle')
    sizes=page.evaluate('({view:innerWidth,scroll:document.documentElement.scrollWidth})')
    assert sizes['scroll']<=sizes['view'],(name,width,sizes)

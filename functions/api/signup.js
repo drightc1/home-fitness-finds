@@ -37,4 +37,4 @@ export async function onRequestPost({request,env}) {
     return page('Your signup request is saved',`<p>Thanks for requesting Fitness Finds HQ buying guides and occasional gear updates. <strong>No email has been sent.</strong> Automatic email delivery is not enabled. Get your checklist below.</p><p>Save this private link to remove your signup request at any time: <a href="/api/unsubscribe?token=${token}">Manage or remove my signup</a>. Do not share the link.</p>`);
   } catch { return page('Signup temporarily unavailable','<p>We could not confirm your signup. Please try again later. The free checklist is still available below.</p>',503); }
 }
-export function onRequestGet(){return page('Sign up on the website','<p>Use the optional signup form on the <a href="/#email-signup">homepage</a>.</p>');}
+export function onRequestGet(){return page('Email signup is paused','<p>The free checklist is available below. If you previously submitted a signup request, your private removal link still works.</p>');}
