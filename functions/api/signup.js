@@ -1,6 +1,6 @@
 const SITE = 'https://fitnessfindshq.com';
 const RETENTION = 365 * 86400;
-const headers = {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"};
+const headers = {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'same-origin','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"};
 export function page(title, message, status=200) {
   return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title} | Fitness Finds HQ</title><style>body{font:18px/1.6 system-ui;background:#091c2a;color:#f2faf8;margin:0}main{max-width:680px;margin:6vh auto;padding:24px}a{color:#a4f16b}button{padding:12px;font:inherit}input{max-width:100%}</style></head><body><main><h1>${title}</h1>${message}<p><a href="/assets/downloads/home-gym-buying-checklist.pdf">Download the free buying checklist (PDF)</a></p><p><a href="/">Home</a> · <a href="/privacy">Privacy</a></p></main></body></html>`,{status,headers});
 }
