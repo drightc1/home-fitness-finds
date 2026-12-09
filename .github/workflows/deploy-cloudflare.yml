@@ -23,6 +23,14 @@ jobs:
             echo "::error::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in repository Settings > Secrets and variables > Actions."
             exit 1
           fi
+      - name: Test tracking and signup behavior
+        run: node --test tests/*.test.cjs
+      - name: Install browser for mobile layout checks
+        run: |
+          python3 -m pip install playwright==1.58.0
+          python3 -m playwright install --with-deps chromium
+      - name: Check phone and desktop layouts
+        run: python3 tests/mobile-layout.py
       - name: Prepare and check website files
         run: |
           python3 - <<'PY'
