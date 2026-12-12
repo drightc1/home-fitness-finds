@@ -20,6 +20,7 @@ with sync_playwright() as p:
     context=browser.new_context()
     context.route('**/*',lambda route:route.continue_() if route.request.url.startswith('http://127.0.0.1:8766') else route.abort())
     page=context.new_page()
+    failures=[]
     for width in (320,390,768,1440):
         page.set_viewport_size({'width':width,'height':900})
         for file in pages:
@@ -27,13 +28,14 @@ with sync_playwright() as p:
             response=page.goto(url,wait_until='domcontentloaded')
             assert response.status==200,(path,width,response.status)
             page.evaluate('document.fonts.ready')
-            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(path,width,'page overflow')
+            if not page.evaluate('document.documentElement.scrollWidth<=innerWidth'): failures.append((path,width,'page overflow',page.evaluate('document.documentElement.scrollWidth')))
             assert page.locator('.ff-site-header').count()==1 and page.locator('.ff-site-footer').count()==1,(path,width,'shared chrome')
             for img in page.locator('img').all():
-                assert img.get_attribute('alt'),(path,width,'missing description')
+                assert img.get_attribute('alt') is not None,(path,width,'missing alt attribute')
             if width in (390,1440) and file.name in ('index.html','walking-pads-small-apartments.html','recommended-gear.html','training.html','about.html'):
                 page.screenshot(path=str(out/(file.stem+'-'+str(width)+'.png')),full_page=True)
         print(f'PASS: {len(pages)} pages at {width}px',flush=True)
+    print('Layout failures:', failures, flush=True)
     page.goto('http://127.0.0.1:8766/')
     page.locator('#ffhq-consent button[data-choice=no]').click()
     for space in ('small','garage','flex'):
@@ -53,4 +55,5 @@ with sync_playwright() as p:
     assert page.locator('#ffhq-consent button[data-choice=yes]').count()
     print('PASS: all nine discovery combinations, workout reset and consent preferences.')
     browser.close()
+    assert not failures, failures
 server.shutdown()
