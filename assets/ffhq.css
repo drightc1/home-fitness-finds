@@ -48,3 +48,7 @@ footer.ff-site-footer p,footer.ff-site-footer small{color:#c5c5c5}
 .ff-guide-page .comparison-scroll{max-width:100%;overflow-x:auto}
 @media(max-width:480px){header.ff-site-header .ff-nav-links{gap:5px 14px}header.ff-site-header .ff-nav{justify-content:flex-start}footer.ff-site-footer{padding:32px 20px 20px}}
 @media print{header.ff-site-header,footer.ff-site-footer,#ffhq-consent{display:none!important}.ff-guide-page{color:#111;background:#fff}}
+/* Narrow-phone safety for legacy equipment layouts and long model names. */
+.ff-page main,.ff-page .cards,.ff-page .card,.ff-page .inner,.ff-page .card-body,.ff-page .ff-grid,.ff-page .ff-guide{min-width:0;max-width:100%}
+.ff-page main h1,.ff-page main h2,.ff-page main h3,.ff-page main a{overflow-wrap:anywhere}
+@media(max-width:360px){.ff-page main .ff-hero{padding:20px}.ff-page main .ff-hero h1{font-size:30px}.ff-page main .cards,.ff-page main .ff-grid{grid-template-columns:minmax(0,1fr)}.ff-page main .quick-shop a{white-space:normal;max-width:100%}}
