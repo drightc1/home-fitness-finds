@@ -52,3 +52,6 @@ footer.ff-site-footer p,footer.ff-site-footer small{color:#c5c5c5}
 .ff-page main,.ff-page .cards,.ff-page .card,.ff-page .inner,.ff-page .card-body,.ff-page .ff-grid,.ff-page .ff-guide{min-width:0;max-width:100%}
 .ff-page main h1,.ff-page main h2,.ff-page main h3,.ff-page main a{overflow-wrap:anywhere}
 @media(max-width:360px){.ff-page main .ff-hero{padding:20px}.ff-page main .ff-hero h1{font-size:30px}.ff-page main .cards,.ff-page main .ff-grid{grid-template-columns:minmax(0,1fr)}.ff-page main .quick-shop a{white-space:normal;max-width:100%}}
+
+/* Compact consent notice; both choices remain visible and equally accessible. */
+#ffhq-consent{max-width:380px!important;padding:12px 14px!important;left:auto!important;right:12px!important;bottom:12px!important;border-radius:8px!important;box-shadow:0 5px 20px #0005!important}#ffhq-consent p{font-size:12px!important;line-height:1.45!important;margin:0 0 8px!important}#ffhq-consent button{font-size:12px;padding:9px 12px;min-height:36px;margin:2px 5px 0 0}#ffhq-consent button[data-choice=yes]{background:#ff691f;color:#111} @media(max-width:440px){#ffhq-consent{left:8px!important;right:8px!important;bottom:8px!important;max-width:none!important;padding:10px 12px!important}}
