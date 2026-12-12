@@ -56,8 +56,8 @@
     var box = document.createElement('section');
     box.id = 'ffhq-consent';
     box.setAttribute('aria-label', 'Analytics preferences');
-    box.style.cssText = 'position:fixed;bottom:16px;left:16px;right:16px;z-index:9999;background:#fff;color:#14273a;border:1px solid #536777;border-radius:12px;padding:16px;box-shadow:0 4px 24px #0003;font:14px/1.5 system-ui;max-width:640px';
-    box.innerHTML = '<p style="margin:0 0 10px;color:#14273a">May we use Google Analytics cookies to measure visits, guide opens and Amazon link clicks? Advertising features are disabled. <a href="/privacy.html" style="color:#174c31">Privacy</a></p><button type="button" data-choice="yes">Allow analytics</button> <button type="button" data-choice="no">No thanks</button>';
+    box.style.cssText = 'position:fixed;bottom:16px;left:16px;right:16px;z-index:9999;background:#111;color:#f0f0f0;border:1px solid #555;border-radius:12px;padding:18px 20px;box-shadow:0 8px 32px #000a;font:15px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif;max-width:560px';
+    box.innerHTML = '<style>#ffhq-consent button{font:inherit;font-weight:700;min-height:44px;padding:10px 20px;border-radius:6px;cursor:pointer;border:2px solid #777;background:#2b2b2b;color:#f5f5f5}#ffhq-consent button[data-choice=yes]{background:#ff5a19;border-color:#ff5a19;color:#111}#ffhq-consent button:hover{filter:brightness(1.15)}#ffhq-consent button:focus-visible{outline:3px solid #ff8b55;outline-offset:2px}</style><p style="margin:0 0 14px;color:#f0f0f0">May we use Google Analytics cookies to measure visits, guide opens and Amazon link clicks? Advertising features are disabled. <a href="/privacy" style="color:#ff8b55">Privacy</a></p><div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" data-choice="yes">Allow analytics</button><button type="button" data-choice="no">No thanks</button></div>';
     box.addEventListener('click', function (e) {
       var button = e.target.closest('button[data-choice]');
       if (!button) return;
@@ -76,6 +76,7 @@
     var button = document.createElement('button');
     button.type = 'button';
     button.textContent = 'Analytics preferences';
+    button.style.cssText = 'display:block;margin:10px 0 0;padding:0;background:none;border:0;color:#ff8b55;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer';
     button.addEventListener('click', showPreferences);
     footer.appendChild(button);
   }
