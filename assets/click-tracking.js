@@ -57,7 +57,7 @@
     box.id = 'ffhq-consent';
     box.setAttribute('aria-label', 'Analytics preferences');
     box.style.cssText = 'position:fixed;bottom:16px;left:16px;right:16px;z-index:9999;background:#fff;color:#14273a;border:1px solid #536777;border-radius:12px;padding:16px;box-shadow:0 4px 24px #0003;font:14px/1.5 system-ui;max-width:640px';
-    box.innerHTML = '<p style="margin:0 0 10px;color:#14273a">May we use Google Analytics cookies to measure visits, guide opens and Amazon link clicks? Advertising features are disabled. <a href="/privacy.html" style="color:#174c31">Privacy</a></p><button type="button" data-choice="yes">Allow analytics</button> <button type="button" data-choice="no">No thanks</button>';
+    box.innerHTML = '<p style="margin:0 0 10px;color:#14273a">May we use Google Analytics cookies to measure visits, guide opens and Amazon link clicks? Advertising features are disabled. <a href="/privacy" style="color:#174c31">Privacy</a></p><button type="button" data-choice="yes">Allow analytics</button> <button type="button" data-choice="no">No thanks</button>';
     box.addEventListener('click', function (e) {
       var button = e.target.closest('button[data-choice]');
       if (!button) return;
