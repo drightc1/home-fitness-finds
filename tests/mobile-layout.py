@@ -16,6 +16,8 @@ with sync_playwright() as p:
    sizes=page.evaluate('({view:innerWidth,scroll:document.documentElement.scrollWidth})')
    assert sizes['scroll']<=sizes['view'],(name,width,sizes)
    for img in page.locator('img').all():
+    if name=='guides/foldable-benches-small-rooms.html':
+     assert img.evaluate('e=>e.complete && e.naturalWidth>0'),(name,'image failed to load')
     alt=img.get_attribute('alt')
     assert alt is not None,(name,'missing alt attribute')
     if not alt:
