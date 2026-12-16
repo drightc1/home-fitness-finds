@@ -29,3 +29,8 @@ https://fitnessfindshq.com/guides/foldable-benches-small-rooms?utm_source=facebo
 
 Photo: owned/licensed bench photo; show measuring tape beside storage opening. Overlay: "Measure before you buy" (facebook_photo). Do not substitute an unrelated model photo.
 
+
+## Topic evidence and limitations
+Search Console browser report reviewed December 16, 2026: selected three-month view, chart October 29–December 14; all 87 disclosed query rows reviewed. “small home gym layout” 4 impressions / 0 clicks; “apartment gym ideas” 3 / 0; “small home gym setup” 1 / 0; “dumbbells for beginners” 1 / 0. No bench query was disclosed. These small counts support the adjacent small-room cluster, not proven bench-specific demand. Existing walking-pad coverage excluded a duplicate; no dedicated foldable-bench page existed in the repository.
+
+Evidence: manufacturer product pages linked in the guide (Core FAB100, FED WB5 and WB6), checked December 16. Amazon links are explicitly labelled model searches because exact current ASIN/model matches were not independently verified. Original storage chart is specification-based, not a product photo. Tracking remains opt-in; unit tests check signup behavior in isolation, with no production signup or marketing subscription submitted.

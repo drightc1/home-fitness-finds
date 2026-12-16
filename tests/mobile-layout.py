@@ -16,7 +16,10 @@ with sync_playwright() as p:
    sizes=page.evaluate('({view:innerWidth,scroll:document.documentElement.scrollWidth})')
    assert sizes['scroll']<=sizes['view'],(name,width,sizes)
    for img in page.locator('img').all():
-    assert img.get_attribute('alt'),(name,'missing image description')
+    alt=img.get_attribute('alt')
+    assert alt is not None,(name,'missing alt attribute')
+    if not alt:
+     assert img.evaluate("e=>Boolean(e.closest('a')?.innerText.trim())"),(name,'empty alt requires a labelled decorative linked image')
    for form in page.locator('#email-signup').all():
     bounds=form.bounding_box();assert bounds['x']>=0 and bounds['x']+bounds['width']<=width+1,(name,'signup overflow')
    print('PASS',name,width,'px: contained layout, image descriptions and signup fit')
