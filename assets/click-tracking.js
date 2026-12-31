@@ -82,3 +82,6 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/* Fitness Finds HQ social + mobile sticky CTA (all pages using this shared script). */
+(function(){function add(){var fb='https://www.facebook.com/profile.php?id=61596159097420';if(!document.querySelector('footer a[href="'+fb+'"]')){var pins=document.querySelectorAll('footer a[href*="pinterest.com/homefitnessfindshq"]');var pin=pins[pins.length-1];if(pin){var a=document.createElement('a');a.href=fb;a.textContent='Follow on Facebook';a.rel='me noopener noreferrer';a.target='_blank';pin.insertAdjacentElement('afterend',a);}}if(!document.querySelector('.ff-sticky-cta')){var nav=document.createElement('nav');nav.className='ff-sticky-cta';nav.setAttribute('aria-label','Quick picks');nav.innerHTML='<a href="/#top-picks">Top 3 picks</a><a href="https://www.amazon.com/dp/B0HVCX62WS?tag=homefitnes055-20" rel="sponsored nofollow noopener noreferrer" target="_blank">UREVO on Amazon</a>';document.body.appendChild(nav);}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();})();
