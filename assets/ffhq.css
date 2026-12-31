@@ -34,6 +34,9 @@ body{margin:0;background:var(--ff-paper);color:#191919;font-family:system-ui,-ap
 /* Override legacy, page-specific chrome declarations. */
 header.ff-site-header{display:block;width:100%;max-width:none;margin:0;padding:0}
 header.ff-site-header .ff-nav{width:100%;max-width:1320px;justify-content:space-between}
+
+/* New Year sales fix: top picks, trust, sticky mobile CTA */
+.ff-top3{max-width:1264px;margin:24px auto;padding:0 24px}.ff-top3-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}.ff-top3 article{background:#fff;border:1px solid #dedbd6;border-top:5px solid #ff5a19;border-radius:12px;padding:20px}.ff-top3 .ff-rank{color:#a63800;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px}.ff-cta{display:inline-block;background:#ff5a19;color:#111!important;font-weight:800;padding:12px 16px;border-radius:7px;text-decoration:none;margin:6px 8px 0 0}.ff-trust-email{max-width:1264px;margin:24px auto;padding:24px;background:#fff;border:1px solid #dedbd6;border-radius:12px}.ff-sticky-cta{display:none}@media(max-width:760px){.ff-sticky-cta{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:50;gap:8px;background:#111;padding:10px;border-radius:12px;box-shadow:0 8px 28px #0006}.ff-sticky-cta a{flex:1;text-align:center;background:#ff5a19;color:#111;font-weight:800;padding:12px 8px;border-radius:8px;text-decoration:none}.ff-sticky-cta a+a{background:#fff}body{padding-bottom:76px}}
 header.ff-site-header a{margin:0}
 header.ff-site-header .ff-nav-links{justify-content:flex-start;gap:8px 23px}
 header.ff-site-header .ff-brand{gap:12px}
